@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Erem</title>
+
+<style>
+body{
+    background:#1a1a2e;
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    font-family:Arial,sans-serif;
+}
+
+.dialogue-box{
+    width:80%;
+    max-width:900px;
+    background:#f6e7b4;
+    border:6px solid #3a2a1a;
+    border-radius:10px;
+    padding:25px;
+    margin-bottom:40px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+#text{
+    font-size:24px;
+    min-height:100px;
+    line-height:1.5;
+}
+
+button{
+    display:none;
+    margin-top:20px;
+    padding:10px 20px;
+    font-size:18px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<div class="dialogue-box">
+    <div id="text"></div>
+    <button id="nextBtn">Devam Et</button>
+</div>
+
+<script>
+
+const messages = [
+    "selam knk",
+
+    "bunu yapmamın bir çok sebebi var",
+
+    "ama en büyüğü seninle konuştuğumda beni anlamaman ve sonunda hemen tartışmamız",
+
+    "bu yüzden sadece beni dinleyebileceğin bir yol buldum",
+
+    "benim savunulacak bir yanım yok, farkındayım",
+
+    "bütün bunları neden yaptığımı biliyorum",
+
+    "aynı zamanda yaptıklarımın ne kadar saçma olduğunu da biliyorum",
+
+    "böyle bitmemeliydik",
+
+    "beni çok sevdin",
+
+    "bunun için sonsuz teşekkür ederim",
+
+    "seni sevdiğime inanmıyorsun belki",
+
+    "madem oyleyse neden her gün bu hisleri her hücremde hissediyorum bilmiyorum",
+
+    "seni hep sevdim",
+
+    "ve hep seveceğim",
+
+    "amacım bunu kanıtlamak değil",
+
+    "ama zamanla anlamanı umuyorum",
+
+    "neyse konumuz bu değil",
+
+    "seni kırdım",
+
+    "hem de hassas olduğun bir konuda",
+
+    "bunu ne değiştirebilirim",
+
+    "ne de telafi edebilirim",
+
+    "ve sonuçlarını da yaşamam gerekiyor",
+
+    "senden bir cevap beklemiyorum",
+
+    "sadece pişman olduğumu bilmeni istiyorum",
+
+    "büyük ihtimalle bir gün bana tekrar güvenmezsin",
+
+    "ama tekrar güvenmen için elimden gelen her şeyi yaparım",
+
+    "ve buna her zaman hazırım",
+
+    "biraz veda konuşması gibi oldu knk",
+
+    "kusura bakmazsın dimi",
+];
+
+let currentMessage = 0;
+let currentLetter = 0;
+
+const textElement = document.getElementById("text");
+const nextBtn = document.getElementById("nextBtn");
+
+function typeWriter(){
+
+    if(currentLetter < messages[currentMessage].length){
+
+        textElement.innerHTML += messages[currentMessage].charAt(currentLetter);
+
+        currentLetter++;
+
+        setTimeout(typeWriter,40);
+
+    }else{
+
+        nextBtn.style.display = "block";
+
+    }
+}
+
+nextBtn.addEventListener("click", () => {
+
+    currentMessage++;
+
+    if(currentMessage < messages.length){
+
+        textElement.innerHTML = "";
+        currentLetter = 0;
+
+        nextBtn.style.display = "none";
+
+        typeWriter();
+
+    }else{
+
+        textElement.innerHTML = "tmmbb ❤️";
+        nextBtn.style.display = "none";
+
+    }
+
+});
+
+typeWriter();
+
+</script>
+
+</html>
+
+
+<style>
+body{
+    background:#1a1a2e;
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    font-family:Arial,sans-serif;
+}
+
+.dialogue-box{
+    width:80%;
+    max-width:900px;
+    background:#f6e7b4;
+    border:6px solid #3a2a1a;
+    border-radius:10px;
+    padding:25px;
+    margin-bottom:40px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+#text{
+    font-size:24px;
+    min-height:100px;
+    line-height:1.5;
+}
+
+button{
+    display:none;
+    margin-top:20px;
+    padding:10px 20px;
+    font-size:18px;
+    cursor:pointer;
+}
+</style>
